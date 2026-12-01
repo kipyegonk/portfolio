@@ -1,16 +1,16 @@
 :root {
-  --primary-bg: #0a0e27;
-  --secondary-bg: #121628;
-  --card-bg: #1a1f3a;
-  --accent-blue: #3b82f6;
-  --accent-cyan: #06b6d4;
-  --accent-purple: #8b5cf6;
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --border-color: rgba(59, 130, 246, 0.1);
-  --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
-  --gradient-secondary: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+  --primary-bg: #eef1e9;
+  --secondary-bg: rgba(248, 246, 237, 0.78);
+  --card-bg: rgba(253, 251, 244, 0.82);
+  --accent-blue: #3f7187;
+  --accent-cyan: #4d7867;
+  --accent-purple: #8da86d;
+  --text-primary: #263538;
+  --text-secondary: #52645f;
+  --text-muted: #718078;
+  --border-color: rgba(63, 113, 135, 0.14);
+  --gradient-primary: linear-gradient(135deg, #3f7187 0%, #4d7867 100%);
+  --gradient-secondary: linear-gradient(135deg, #4d7867 0%, #b8c96b 100%);
 }
 
 * {
@@ -25,14 +25,46 @@ html {
 
 body {
   font-family: 'DM Sans', sans-serif;
-  background-color: var(--primary-bg);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(63, 113, 135, 0.16), transparent 24rem),
+    radial-gradient(circle at 88% 18%, rgba(184, 201, 107, 0.16), transparent 22rem),
+    linear-gradient(145deg, #f7f4ea 0%, #edf1e8 48%, #e7ece5 100%);
   color: var(--text-primary);
   line-height: 1.6;
   overflow-x: hidden;
+  background-attachment: fixed;
 }
 
 .App {
   position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+}
+
+.App::before,
+.App::after {
+  position: fixed;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+  content: '';
+}
+
+.App::before {
+  top: 10%;
+  left: -120px;
+  width: 280px;
+  height: 280px;
+  background: rgba(63, 113, 135, 0.18);
+}
+
+.App::after {
+  top: 40%;
+  right: -120px;
+  width: 320px;
+  height: 320px;
+  background: rgba(184, 201, 107, 0.16);
 }
 
 /* ============================================
@@ -44,7 +76,7 @@ body {
   left: 0;
   right: 0;
   z-index: 1000;
-  background: rgba(10, 14, 39, 0.8);
+  background: rgba(255, 249, 240, 0.78);
   backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border-color);
   padding: 1rem 0;
@@ -112,10 +144,13 @@ body {
 .hero {
   position: relative;
   min-height: 100vh;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.9fr);
+  gap: clamp(2rem, 5vw, 5rem);
   align-items: center;
-  justify-content: center;
-  padding: 2rem;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 7rem 2rem 5rem;
   overflow: hidden;
 }
 
@@ -129,14 +164,15 @@ body {
 }
 
 .grid-pattern {
+  display: none;
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
   background-image: 
-    linear-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+    linear-gradient(rgba(178, 86, 46, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(178, 86, 46, 0.03) 1px, transparent 1px);
   background-size: 50px 50px;
   animation: gridMove 20s linear infinite;
 }
@@ -159,19 +195,21 @@ body {
 }
 
 .orb-1 {
-  width: 500px;
-  height: 500px;
+  width: 320px;
+  height: 320px;
   background: var(--accent-blue);
-  top: -200px;
-  left: -200px;
+  top: 6vh;
+  left: -120px;
+  opacity: 0.2;
 }
 
 .orb-2 {
-  width: 400px;
-  height: 400px;
-  background: var(--accent-purple);
-  bottom: -150px;
-  right: -150px;
+  width: 340px;
+  height: 340px;
+  background: var(--accent-cyan);
+  bottom: 5vh;
+  right: -120px;
+  opacity: 0.18;
   animation-delay: -4s;
 }
 
@@ -187,8 +225,10 @@ body {
 .hero-content {
   position: relative;
   z-index: 1;
-  max-width: 900px;
-  text-align: center;
+  width: 100%;
+  max-width: 680px;
+  justify-self: end;
+  text-align: left;
 }
 
 .hero-greeting {
@@ -202,7 +242,7 @@ body {
 
 .hero-name {
   font-family: 'Playfair Display', serif;
-  font-size: clamp(3rem, 8vw, 5rem);
+  font-size: clamp(2.6rem, 5vw, 3.8rem);
   font-weight: 900;
   margin-bottom: 1rem;
   line-height: 1.1;
@@ -222,18 +262,16 @@ body {
 .hero-description {
   font-size: 1.1rem;
   color: var(--text-muted);
-  margin-bottom: 3rem;
+  margin-bottom: 2rem;
   line-height: 1.8;
   max-width: 700px;
-  margin-left: auto;
-  margin-right: auto;
 }
 
 .hero-cta {
   display: flex;
   gap: 1.5rem;
-  justify-content: center;
-  margin-bottom: 3rem;
+  justify-content: flex-start;
+  margin-bottom: 2rem;
   flex-wrap: wrap;
 }
 
@@ -251,12 +289,12 @@ body {
 .btn-primary {
   background: var(--gradient-primary);
   color: white;
-  box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+  box-shadow: 0 10px 30px rgba(71, 50, 25, 0.12);
 }
 
 .btn-primary:hover {
   transform: translateY(-3px);
-  box-shadow: 0 15px 40px rgba(59, 130, 246, 0.4);
+  box-shadow: 0 15px 40px rgba(71, 50, 25, 0.18);
 }
 
 .btn-secondary {
@@ -273,7 +311,48 @@ body {
 .hero-socials {
   display: flex;
   gap: 1.5rem;
-  justify-content: center;
+  justify-content: flex-start;
+}
+
+.hero-gallery {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 430px);
+  justify-self: center;
+}
+
+.hero-main-photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 0.78;
+  margin: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 28px;
+  background: var(--card-bg);
+  box-shadow: 0 24px 60px rgba(71, 50, 25, 0.14);
+}
+
+.hero-main-photo::after {
+  content: '';
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  width: 2.75rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: #b8c96b;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.7);
+}
+
+.hero-main-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-main-photo img {
+  object-position: center 20%;
 }
 
 .hero-socials a {
@@ -368,12 +447,36 @@ section {
    ABOUT SECTION
    ============================================ */
 .about {
-  background: var(--secondary-bg);
+  background: transparent;
 }
 
 .about-content {
-  max-width: 900px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.7fr);
+  align-items: center;
+  gap: 3rem;
+  max-width: 1100px;
   margin: 0 auto;
+}
+
+.about-portrait {
+  overflow: hidden;
+  width: min(100%, 360px);
+  aspect-ratio: 0.82;
+  justify-self: end;
+  margin: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 28px;
+  background: var(--card-bg);
+  box-shadow: 0 24px 60px rgba(71, 50, 25, 0.14);
+}
+
+.about-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
 }
 
 .about-text p {
@@ -469,13 +572,13 @@ section {
   align-items: center;
   gap: 1rem;
   padding: 0.8rem;
-  background: rgba(59, 130, 246, 0.05);
+  background: rgba(178, 86, 46, 0.05);
   border-radius: 10px;
   transition: all 0.3s ease;
 }
 
 .skill-item:hover {
-  background: rgba(59, 130, 246, 0.1);
+  background: rgba(178, 86, 46, 0.1);
   transform: translateX(5px);
 }
 
@@ -493,7 +596,7 @@ section {
    EXPERIENCE SECTION
    ============================================ */
 .experience {
-  background: var(--secondary-bg);
+  background: transparent;
 }
 
 .timeline {
@@ -527,7 +630,7 @@ section {
   background: var(--accent-blue);
   border-radius: 50%;
   border: 4px solid var(--secondary-bg);
-  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+  box-shadow: 0 0 0 4px rgba(178, 86, 46, 0.16);
 }
 
 .timeline-content {
@@ -546,7 +649,7 @@ section {
 .timeline-period {
   display: inline-block;
   padding: 0.5rem 1rem;
-  background: rgba(59, 130, 246, 0.1);
+  background: rgba(178, 86, 46, 0.1);
   color: var(--accent-cyan);
   border-radius: 20px;
   font-size: 0.9rem;
@@ -614,7 +717,7 @@ section {
 .project-card:hover {
   border-color: var(--accent-blue);
   transform: translateY(-10px);
-  box-shadow: 0 20px 40px rgba(59, 130, 246, 0.1);
+  box-shadow: 0 20px 40px rgba(71, 50, 25, 0.08);
 }
 
 .project-card h3 {
@@ -638,7 +741,7 @@ section {
 
 .tech-tag {
   padding: 0.4rem 1rem;
-  background: rgba(59, 130, 246, 0.1);
+  background: rgba(178, 86, 46, 0.1);
   color: var(--accent-cyan);
   border-radius: 20px;
   font-size: 0.85rem;
@@ -681,7 +784,7 @@ section {
    EDUCATION SECTION
    ============================================ */
 .education {
-  background: var(--secondary-bg);
+  background: transparent;
 }
 
 .education-grid {
@@ -833,7 +936,7 @@ section {
   width: 45px;
   height: 45px;
   border-radius: 50%;
-  background: rgba(59, 130, 246, 0.1);
+  background: rgba(178, 86, 46, 0.1);
   color: var(--accent-blue);
   font-size: 1.2rem;
   transition: all 0.3s ease;
@@ -873,7 +976,7 @@ section {
 .form-group textarea:focus {
   outline: none;
   border-color: var(--accent-blue);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  box-shadow: 0 0 0 3px rgba(178, 86, 46, 0.1);
 }
 
 .form-group textarea {
@@ -885,7 +988,7 @@ section {
    FOOTER
    ============================================ */
 .footer {
-  background: var(--secondary-bg);
+  background: rgba(255, 249, 240, 0.6);
   padding: 2rem;
   text-align: center;
   border-top: 1px solid var(--border-color);
@@ -900,7 +1003,7 @@ section {
    DISABLED FORM STYLE
    ============================================ */
 .form-disabled-notice {
-  background: rgba(59, 130, 246, 0.1);
+  background: rgba(178, 86, 46, 0.1);
   border: 1px solid var(--border-color);
   border-radius: 10px;
   padding: 1.5rem;
@@ -925,7 +1028,7 @@ section {
 .contact-form textarea:disabled {
   opacity: 0.6;
   cursor: not-allowed !important;
-  background: rgba(26, 31, 58, 0.5) !important;
+  background: rgba(255, 249, 240, 0.5) !important;
 }
 
 .contact-form button:disabled {
@@ -949,8 +1052,43 @@ section {
   }
 
   .hero {
-    min-height: 90vh;
-    padding: 2rem 1rem;
+    min-height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    padding: 8rem 1rem 5rem;
+  }
+
+  .hero-content {
+    max-width: 720px;
+    justify-self: center;
+    text-align: center;
+  }
+
+  .hero-description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-cta,
+  .hero-socials {
+    justify-content: center;
+  }
+
+  .hero-gallery {
+    width: min(100%, 430px);
+  }
+
+  .about-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-portrait {
+    width: min(100%, 400px);
+    justify-self: center;
+  }
+
+  .scroll-indicator {
+    display: none;
   }
 
   .hero-cta {
@@ -1004,3 +1142,17 @@ section {
   }
 }
 
+
+/* Project links */
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: auto;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}

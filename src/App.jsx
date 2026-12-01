@@ -3,7 +3,8 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { 
   FaGithub, FaLinkedin, FaEnvelope, FaPhone, FaMapMarkerAlt,
   FaCode, FaNetworkWired, FaDatabase, FaShieldAlt, FaCloud,
-  FaReact, FaPython, FaPhp, FaJsSquare, FaDocker, FaAws
+  FaReact, FaPython, FaPhp, FaJsSquare, FaDocker, FaExternalLinkAlt,
+  FaClipboardList
 } from 'react-icons/fa';
 import { 
   SiMysql, SiMongodb, SiCisco, SiMicrosoftazure, SiGit
@@ -146,7 +147,7 @@ function App() {
               <a href="https://github.com/kipyegonk" target="_blank" rel="noopener noreferrer">
                 <FaGithub />
               </a>
-              <a href="https://linkedin.com/in/kevin-kipyegon-langat" target="_blank" rel="noopener noreferrer">
+              <a href="https://www.linkedin.com/in/kevin-kipyegon/" target="_blank" rel="noopener noreferrer">
                 <FaLinkedin />
               </a>
               <a href="mailto:kevinlangat008@gmail.com">
@@ -155,6 +156,15 @@ function App() {
             </motion.div>
           </motion.div>
         </div>
+        <aside className="hero-gallery" aria-label="Photos of Kevin">
+          <figure className="hero-main-photo">
+            <img
+              src={`${process.env.PUBLIC_URL}/images/hero-dsc-0306-cropped.jpeg`}
+              alt="Kevin at a professional gathering"
+              loading="eager"
+            />
+          </figure>
+        </aside>
         <motion.div 
           className="scroll-indicator"
           style={{ opacity }}
@@ -182,7 +192,7 @@ function App() {
                 </p>
                 <p>
                   With comprehensive expertise spanning both software development and networking administration, 
-                  I have successfully led the development of projects like disease surveillance software and 
+                  I have contributed to and built projects like disease surveillance software and
                   management systems while simultaneously optimizing network performance and security protocols.
                 </p>
                 <p>
@@ -195,15 +205,22 @@ function App() {
                     <p>Years Experience</p>
                   </div>
                   <div className="stat">
-                    <h3>15+</h3>
+                    <h3>12</h3>
                     <p>Certifications</p>
                   </div>
                   <div className="stat">
-                    <h3>50+</h3>
-                    <p>Projects Completed</p>
+                    <h3>6</h3>
+                    <p>Featured Projects</p>
                   </div>
                 </div>
               </div>
+              <figure className="about-portrait">
+                <img
+                  src={`${process.env.PUBLIC_URL}/images/portrait-hardhat.jpeg`}
+                  alt="Kevin wearing a hard hat and high-visibility vest"
+                  loading="lazy"
+                />
+              </figure>
             </div>
           </motion.div>
         </div>
@@ -262,6 +279,18 @@ function App() {
                   { name: 'CI/CD', level: 85 }
                 ]}
               />
+              <SkillCategory 
+                icon={<FaClipboardList />}
+                title="Business Analysis & Testing"
+                skills={[
+                  { name: 'Requirements Analysis' },
+                  { name: 'Workflow & Data Flow Analysis' },
+                  { name: 'API Integration Analysis' },
+                  { name: 'Smoke Testing & UAT' },
+                  { name: 'Defect Identification & Reporting' },
+                  { name: 'Technical Documentation' }
+                ]}
+              />
             </div>
           </motion.div>
         </div>
@@ -280,46 +309,46 @@ function App() {
             <div className="timeline">
               <ExperienceItem 
                 period="Jan 2026 - Present"
-                title="Graduate"
+                title="Graduate, Business Transformation"
                 company="Kenya Revenue Authority"
-                description="Managing IT infrastructure projects, ensuring project governance, and optimizing system performance through continuous improvements."
+                description="Supporting enterprise technology transformation: requirements analysis, testing and validation, and coordination across business, QA and technical teams."
                 achievements={[
-                  "Project execution with best practices for delivery and governance",
-                  "Monitor project team performance and resource allocation",
-                  "Manage IT infrastructure lifecycle from planning to closure"
+                  "Smoke testing and UAT to validate functionality against requirements",
+                  "Analysis of system workflows, data flows and third-party API integrations",
+                  "Defect clarification and follow-up with technical teams"
                 ]}
               />
               <ExperienceItem 
                 period="Nov 2024 - Feb 2025"
                 title="Software Developer"
                 company="Learnsoft Limited"
-                description="Designed and developed scalable software solutions, collaborating with cross-functional teams to deliver high-quality products."
+                description="Developed and maintained web applications for client and business requirements across frontend and backend."
                 achievements={[
-                  "Successfully delivered projects increasing user engagement",
-                  "Improved application performance by optimizing code",
-                  "Contributed to privilege access systems development"
+                  "Built and consumed REST APIs integrated with relational databases",
+                  "Debugged defects and investigated performance issues",
+                  "Used Git, Docker and Azure in development and deployment workflows"
                 ]}
               />
               <ExperienceItem 
                 period="Aug 2023 - Dec 2024"
-                title="Network Engineer"
+                title="Systems Engineer"
                 company="Crystal Limited"
-                description="Designed and implemented customized network solutions, managed virtualized servers, and deployed security systems."
+                description="Provided managed service (MSP) support to client organizations across network infrastructure, systems and security solutions."
                 achievements={[
-                  "Implemented SD-WAN solutions improving network performance",
-                  "Deployed and maintained 3CX VoIP solutions",
-                  "Managed CCTV and biometric access control systems"
+                  "Deployed and supported SD-WAN across client locations",
+                  "Deployed and maintained 3CX VoIP and IP telephony systems",
+                  "Installed and supported CCTV and biometric access control"
                 ]}
               />
               <ExperienceItem 
                 period="Mar 2022 - Aug 2023"
                 title="Software Developer"
                 company="Brink Limited"
-                description="Led development of Disease Surveillance Software and designed robust applications for client needs."
+                description="Contributed to a digital Disease Surveillance System supporting community health data collection and reporting."
                 achievements={[
-                  "Progressed from Junior to Software Developer role",
-                  "Led development of Disease Surveillance Software",
-                  "Obtained certification as CHT Apps Engineer"
+                  "Progressed from Junior Software Developer to Software Developer",
+                  "Designed data collection forms and linked reporting workflows",
+                  "Obtained CHT Apps Engineer certification"
                 ]}
               />
             </div>
@@ -339,48 +368,68 @@ function App() {
             <h2 className="section-title">Featured Projects</h2>
             <div className="projects-grid">
               <ProjectCard 
-                title="School Management System"
-                description="Comprehensive PHP-based management system handling administrative, financial, and academic activities with React JS frontend."
-                tech={['PHP', 'React JS', 'MySQL', 'JavaScript']}
+                title="Church Website"
+                description="Responsive church website with six sections: Home, About, Sermons, Events, Give and Contact. Built without a heavy framework."
+                tech={['Vite', 'TypeScript', 'SPA Router', 'SVG', 'CSS']}
                 achievements={[
-                  "30% increase in user satisfaction",
-                  "40% reduction in server response time",
-                  "50% reduction in manual financial operations"
+                  "Hash-based SPA router with modular page components",
+                  "Typed data modules driving sermon and event filters",
+                  "Keyboard focus states and reduced-motion support"
                 ]}
-                link="#"
+                demo="https://simotwet-eight.vercel.app/"
               />
               <ProjectCard 
-                title="Cholera Disease Surveillance System"
-                description="Healthcare application built with CHT-core framework supporting health interventions across community health systems."
-                tech={['CHT-Core', 'JavaScript', 'XLS Forms', 'JSON']}
+                title="Quote Management System"
+                description="Full-stack quote management platform for Cayan Events Ke covering quotes, clients, catalog, dashboard statistics and user permissions."
+                tech={['Laravel 11', 'PHP 8.2', 'PostgreSQL', 'Sanctum', 'JavaScript']}
                 achievements={[
-                  "Multi-language support implementation",
-                  "Integration with antenatal care & immunization",
-                  "Data-driven insights for policymakers"
+                  "Token-authenticated REST API with role/module permissions",
+                  "Quote line items, pricing, VAT and status workflows",
+                  "CSV/Excel import and export, print-ready quotes"
                 ]}
-                link="#"
+                demo="https://cayan-l.vercel.app/"
               />
               <ProjectCard 
-                title="E-Commerce Platform"
-                description="Modern, responsive e-commerce website with dynamic features and engaging user experience."
-                tech={['React JS', 'CSS3', 'SwiperJS', 'RESTful APIs']}
+                title="Management System"
+                description="Governance and membership system for the F.G.C.K. Kericho County Region, modelled on real organisational workflows."
+                tech={['Laravel 12', 'PHP 8.2', 'SQLite', 'Bootstrap 5']}
                 achievements={[
-                  "Responsive design implementation",
-                  "State management with React Hooks",
-                  "Third-party API integration"
+                  "Hierarchical roles from General Overseer to Secretary",
+                  "Attendance, leadership approvals and staff transfers",
+                  "Printable ID cards, CSV exports and hierarchy charts"
                 ]}
-                link="https://github.com/kipyegonk/Laravel-E-Commerce"
+                link="https://github.com/kipyegonk/church"
               />
               <ProjectCard 
-                title="Network Infrastructure Deployment"
-                description="Enterprise-level network solution with SD-WAN, VoIP, and comprehensive security systems."
-                tech={['SD-WAN', '3CX VoIP', 'Azure', 'CCTV', 'Biometrics']}
+                title="Dairy Management App"
+                description="Mobile app for managing dairy farm operations including cows, milk, feeds, income, expenses, treatments and breeding."
+                tech={['Flutter', 'Firebase', 'Firestore', 'Hive']}
                 achievements={[
-                  "Improved network resilience across locations",
-                  "Implemented access control systems",
-                  "Optimized resource utilization with virtualization"
+                  "Firebase Auth with per-farmer data isolation",
+                  "Local storage with connectivity-aware workflows",
+                  "Responsive dashboard for phones and tablets"
                 ]}
-                link="#"
+                link="https://github.com/kipyegonk/Soy-Dairy-App"
+              />
+              <ProjectCard 
+                title="Disease Surveillance System"
+                description="Digital disease surveillance application supporting community health data collection and reporting."
+                tech={['JavaScript', 'Node.js', 'CHT', 'XLS Forms', 'Docker']}
+                achievements={[
+                  "Data collection forms with linked reporting workflows",
+                  "Testing, troubleshooting and optimization"
+                ]}
+                link="https://github.com/kipyegonk/disease-surveillance"
+              />
+              <ProjectCard 
+                title="Enterprise Network Support"
+                description="Routing, switching and security infrastructure for client organizations."
+                tech={['SD-WAN', 'VLANs', '3CX VoIP', 'Azure', 'CCTV']}
+                achievements={[
+                  "VLAN segmentation and LAN/WAN support",
+                  "Structured cabling and IP telephony",
+                  "CCTV and biometric access control"
+                ]}
               />
             </div>
           </motion.div>
@@ -403,7 +452,7 @@ function App() {
                 <div className="education-item">
                   <h4>Bachelor's Degree in Information Technology</h4>
                   <p className="institution">Kabarak University</p>
-                  <p className="year">2022</p>
+                  <p className="year">2023</p>
                 </div>
                 <div className="education-item">
                   <h4>Kenya Certificate of Secondary Education</h4>
@@ -506,7 +555,7 @@ function App() {
                   <a href="https://github.com/kipyegonk" target="_blank" rel="noopener noreferrer">
                     <FaGithub />
                   </a>
-                  <a href="https://linkedin.com/in/kevin-kipyegon-langat" target="_blank" rel="noopener noreferrer">
+                  <a href="https://www.linkedin.com/in/kevin-kipyegon/" target="_blank" rel="noopener noreferrer">
                     <FaLinkedin />
                   </a>
                 </div>
@@ -600,7 +649,7 @@ const ExperienceItem = ({ period, title, company, description, achievements }) =
 );
 
 // Project Card Component
-const ProjectCard = ({ title, description, tech, achievements, link }) => (
+const ProjectCard = ({ title, description, tech, achievements, link, demo }) => (
   <motion.div 
     className="project-card"
     initial={{ opacity: 0, y: 20 }}
@@ -616,18 +665,29 @@ const ProjectCard = ({ title, description, tech, achievements, link }) => (
         <span key={index} className="tech-tag">{t}</span>
       ))}
     </div>
-    <div className="project-achievements">
-      {achievements.map((achievement, index) => (
-        <div key={index} className="achievement-item">
-          <span className="check-icon">✓</span>
-          <span>{achievement}</span>
-        </div>
-      ))}
-    </div>
-    {link !== '#' && (
-      <a href={link} target="_blank" rel="noopener noreferrer" className="project-link">
-        View Project →
-      </a>
+    {achievements && (
+      <div className="project-achievements">
+        {achievements.map((achievement, index) => (
+          <div key={index} className="achievement-item">
+            <span className="check-icon">✓</span>
+            <span>{achievement}</span>
+          </div>
+        ))}
+      </div>
+    )}
+    {(demo || link) && (
+      <div className="project-links">
+        {demo && (
+          <a href={demo} target="_blank" rel="noopener noreferrer" className="project-link">
+            <FaExternalLinkAlt /> Live Demo
+          </a>
+        )}
+        {link && (
+          <a href={link} target="_blank" rel="noopener noreferrer" className="project-link">
+            <FaGithub /> GitHub
+          </a>
+        )}
+      </div>
     )}
   </motion.div>
 );
