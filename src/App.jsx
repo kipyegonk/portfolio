@@ -4,7 +4,7 @@ import {
   FaGithub, FaLinkedin, FaEnvelope, FaPhone, FaMapMarkerAlt,
   FaCode, FaNetworkWired, FaDatabase, FaShieldAlt, FaCloud,
   FaReact, FaPython, FaPhp, FaJsSquare, FaDocker, FaExternalLinkAlt,
-  FaClipboardList
+  FaClipboardList, FaHeadset
 } from 'react-icons/fa';
 import { 
   SiMysql, SiMongodb, SiCisco, SiMicrosoftazure, SiGit
@@ -277,6 +277,18 @@ function App() {
                   { name: 'Docker', icon: <FaDocker /> },
                   { name: 'Git', icon: <SiGit /> },
                   { name: 'CI/CD', level: 85 }
+                ]}
+              />
+                            <SkillCategory 
+                icon={<FaHeadset />}
+                title="IT Support & Systems Admin"
+                skills={[
+                  { name: 'Hardware & Software Troubleshooting' },
+                  { name: 'End-User Support & Training' },
+                  { name: 'Onsite & Remote Support' },
+                  { name: 'Windows Server & Active Directory' },
+                  { name: 'Microsoft 365 Administration' },
+                  { name: 'ICT Asset Management' }
                 ]}
               />
               <SkillCategory 
